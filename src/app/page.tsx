@@ -1,69 +1,101 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Link from "next/link";
+import FasalSaathiApp from "@/components/FasalSaathiApp";
+import { CROP_GUIDES } from "@/data/crops";
 
-export default function Home() {
+export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: "Fasal Saathi",
+        applicationCategory: "AgricultureApplication",
+        operatingSystem: "Web",
+        areaServed: "Bihar, India",
+        description:
+          "Verified crop-cycle companion combining deterministic agricultural university calendars with grounded AI guidance for Bihar farmers.",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "When should I apply the first irrigation to Rabi wheat in Bihar?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Apply the critical first irrigation at the Crown Root Initiation (CRI) stage, 20 to 25 days after sowing (DAS).",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Why does Fasal Saathi use verified data instead of pure AI generation?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Fertilizer and pesticide doses depend on soil test results, variety, and local agro-climatic conditions. Fasal Saathi anchors advice to ICAR, BAU Sabour, and RPCAU Pusa guidelines and uses AI strictly for grounded synthesis and Q&A.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <section className="mb-6">
+        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Fasal Saathi &mdash; Know What Your Crop Needs, When It Needs It
+        </h1>
+        <p className="mt-2 max-w-3xl text-base text-slate-600">
+          Select your Bihar district, crop, and sowing date to calculate your
+          exact growth stage and receive three trustworthy, source-cited actions
+          for this week&mdash;powered by ICAR, BAU Sabour, and RPCAU Pusa
+          guidelines plus grounded Gemini AI.
+        </p>
+      </section>
+
+      <Suspense
+        fallback={
+          <div className="h-80 animate-pulse rounded-2xl border border-emerald-100 bg-white p-5" />
+        }
+      >
+        <FasalSaathiApp />
+      </Suspense>
+
+      {/* Crawl-friendly SSR Crop Directory for SEO */}
+      <section aria-label="Bihar Crop Calendars" className="mt-10">
+        <h2 className="text-xl font-bold text-slate-900">
+          Explore Full Verified Bihar Crop Calendars
+        </h2>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {Object.values(CROP_GUIDES).map((c) => (
+            <article
+              key={c.slug}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <h3 className="text-base font-bold text-slate-900">
+                {c.name} ({c.season})
+              </h3>
+              <p className="mt-1 text-xs text-slate-600">
+                Duration: ~{c.durationDays} days &middot; {c.stages.length}{" "}
+                verified stages &middot; Varieties:{" "}
+                {c.recommendedVarietiesBihar.slice(0, 3).join(", ")}
+              </p>
+              <Link
+                href={`/crops/${c.slug}`}
+                className="mt-3 inline-block text-xs font-semibold text-emerald-700 hover:underline"
+              >
+                Open {c.name} Stage Schedule &rarr;
+              </Link>
+            </article>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
