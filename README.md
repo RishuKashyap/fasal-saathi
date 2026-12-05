@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fasal Saathi — Verified Crop Cycle Assistant for Bihar
 
-## Getting Started
+> *Know what your crop needs, when it needs it.*
 
-First, run the development server:
+**Fasal Saathi** is an English-first, SEO-ready agricultural companion built for **PromptWars x Quad AI**. Instead of relying on ungrounded LLM chatbots or brittle live market feeds, it combines a **deterministic crop-stage calendar** (anchored to ICAR, BAU Sabour, and RPCAU Pusa guidance) with **strictly grounded, citation-locked Gemini AI**.
+
+## Key Features
+- **Deterministic DAS Stage Engine (`src/lib/cropEngine.ts`):** Calculates exact Days After Sowing (DAS), lifecycle state (`pre-sowing`, `active`, `post-harvest`), and growth stage windows for **Wheat**, **Maize**, and **Paddy**.
+- **Bihar Agro-Climatic Context (`src/data/districts.ts`):** Maps 8 Bihar districts across Zones I, II, IIIA, and IIIB with soil notes and local KVK references.
+- **Grounded Gemini AI + Zero-Failure Fallback (`src/app/api/ai-advisory/route.ts`):** Synthesizes weekly Top-3 actions and answers stage Q&A strictly from verified stage JSON—forbidding invented chemical dosages and preserving Soil Health Card safeguards.
+- **Grounding & Guardrails Audit Trail:** Inspectable in-app audit trail showing deterministic Stage ID, zone context, and citation locks.
+- **Resilient Mandi Prices (`src/app/api/mandi/route.ts`):** Queries `data.gov.in` with a 4s timeout and falls back transparently to a cached Bihar snapshot with reporting dates.
+- **SEO & Static Crop Guides (`src/app/crops/[crop]/page.tsx`, `sitemap.ts`, `robots.ts`):** Pre-rendered `/crops/wheat`, `/crops/maize`, and `/crops/paddy` pages with JSON-LD structured data.
+
+## Local Development & Verification
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm install
+npm run lint
+npm test
+npm run build
